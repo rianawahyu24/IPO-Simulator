@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>IPO Simulator — Media Pembelajaran Interaktif</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🖥</text></svg>"/>
+</head>
+<body>
+
+<!-- ===== STAR PARTICLES ===== -->
+<canvas id="confetti-canvas"></canvas>
+
+<!-- ====================================================
+     SCREEN: START
+===================================================== -->
+<div class="screen active" id="sc-start">
+  <header class="header">
+    <div class="header-brand">
+      <div class="header-logo">💻</div>
+      <span class="header-title">IPO <span>Simulator</span></span>
+    </div>
+    <div class="header-right">
+      <button class="btn btn-ghost btn-sm" onclick="showScreen('sc-info')">📖 Petunjuk</button>
+      <button class="btn btn-ghost btn-sm" onclick="showScreen('sc-developer')">👩‍💻 Pengembang</button>
+      <button class="btn btn-primary btn-sm" onclick="startGame()">Mulai</button>
+    </div>
+  </header>
+
+  <div class="hero-wrap">
+
+    <div class="hero-eyebrow">MEDIA PEMBELAJARAN INFORMATIKA — SMA — KELAS X </div>
+
+    <h1 class="hero-title">
+      Pelajari Alur<br>
+      <span class="accent-yellow">Input</span> →
+      <span class="accent-blue">Process</span> →
+      <span class="accent-green">Output</span>
+    </h1>
+    <p class="hero-sub">
+      Simulasi interaktif berbasis drag &amp; drop untuk memahami konsep arsitektur Von Neumann 
+      dan cara kerja komputer secara visual dengan lebih sederhana.
+    </p>
+
+    <div class="ipo-flow">
+      <div class="flow-node fn-i">
+        <div class="flow-icon">⌨️</div>
+        <div class="flow-name">Input</div>
+        <div class="flow-sub">Perangkat Masukan</div>
+        <div class="flow-example">Keyboard · Mouse · Mic</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node fn-m">
+        <div class="flow-icon">💾</div>
+        <div class="flow-name">Memory</div>
+        <div class="flow-sub">Penyimpanan Sementara</div>
+        <div class="flow-example">RAM · Cache · Buffer</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node fn-p">
+        <div class="flow-icon">⚙️</div>
+        <div class="flow-name">Process</div>
+        <div class="flow-sub">Unit Pemroses</div>
+        <div class="flow-example">CPU · ALU · Control Unit</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node fn-o">
+        <div class="flow-icon">🖥️</div>
+        <div class="flow-name">Output</div>
+        <div class="flow-sub">Perangkat Keluaran</div>
+        <div class="flow-example">Monitor · Printer · Speaker</div>
+      </div>
+    </div>
+
+    <div class="kikd-panel">
+      <div class="kikd-label">🎯 Kompetensi Dasar</div>
+      <div class="kikd-row">Mengidentifikasi komponen sistem komputer berdasarkan fungsi Input, Process, dan Output (IPO)</div>
+      <div class="kikd-row">Menerapkan konsep arsitektur Von Neumann dalam menganalisis alur kerja program sederhana</div>
+      <div class="kikd-row">Menjelaskan fungsi setiap komponen dalam sistem IPO</div>
+      <div class="kikd-row">Menganalisis kesalahan alur proses komputer</div>
+      
+    </div>
+
+    <div class="hero-btns">
+      <button class="btn btn-primary" onclick="startGame()">
+        <span class="btn-icon">🚀</span> Mulai Simulasi
+      </button>
+      <button class="btn btn-outline" onclick="showScreen('sc-info')">
+        <span class="btn-icon">📖</span> Lihat Petunjuk
+      </button>
+      <button class="btn btn-outline" onclick="showScreen('sc-theory')">
+        <span class="btn-icon">🧠</span> Baca Materi
+      </button>
+    </div>
+
+    <div class="features">
+      <div class="feat-card">
+        <div class="feat-icon ic-y">🎮</div>
+        <div>
+          <div class="feat-title">5 Level Soal</div>
+          <div class="feat-desc">Dari mudah hingga HOTS — tantangan makin seru!</div>
+        </div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon ic-b">⏱️</div>
+        <div>
+          <div class="feat-title">Timer 60 Detik</div>
+          <div class="feat-desc">Kerjakan setiap soal dengan cepat dan tepat</div>
+        </div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon ic-g">✅</div>
+        <div>
+          <div class="feat-title">Feedback Langsung</div>
+          <div class="feat-desc">Tahu jawabanmu benar atau salah saat itu juga</div>
+        </div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon ic-p">📚</div>
+        <div>
+          <div class="feat-title">Materi Terintegrasi</div>
+          <div class="feat-desc">Akses teori Von Neumann langsung di dalam game</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ====================================================
+     SCREEN: PETUNJUK
+===================================================== -->
+<div class="screen" id="sc-info">
+  <header class="header">
+    <div class="header-brand">
+      <div class="header-logo">💻</div>
+      <span class="header-title">IPO <span>Simulator</span></span>
+    </div>
+    <div class="header-right">
+      <button class="btn btn-ghost btn-sm" onclick="showScreen('sc-start')">← Kembali</button>
+    </div>
+  </header>
+
+  <div class="info-wrap">
+    <div class="info-head">
+      <h2 class="info-title">📖 Petunjuk Bermain</h2>
+    </div>
+
+    <div class="card-panel" style="margin-bottom:1rem">
+      <div class="section-title">Alur Von Neumann</div>
+      <div class="ipo-flow" style="margin:0">
+        <div class="flow-node fn-i" style="min-width:unset;flex:1">
+          <div class="flow-icon" style="font-size:20px">⌨️</div>
+          <div class="flow-name" style="font-size:10px">Input</div>
+          <div class="flow-sub" style="font-size:9px">Keyboard</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node fn-m" style="min-width:unset;flex:1">
+          <div class="flow-icon" style="font-size:20px">💾</div>
+          <div class="flow-name" style="font-size:10px">Memory</div>
+          <div class="flow-sub" style="font-size:9px">RAM</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node fn-p" style="min-width:unset;flex:1">
+          <div class="flow-icon" style="font-size:20px">⚙️</div>
+          <div class="flow-name" style="font-size:10px">Process</div>
+          <div class="flow-sub" style="font-size:9px">CPU</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node fn-o" style="min-width:unset;flex:1">
+          <div class="flow-icon" style="font-size:20px">🖥️</div>
+          <div class="flow-name" style="font-size:10px">Output</div>
+          <div class="flow-sub" style="font-size:9px">Monitor</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-panel" style="margin-bottom:1rem">
+      <div class="section-title">Cara Bermain</div>
+      <ul class="step-list">
+        <li><span class="step-num">1</span>Baca kasus yang muncul di layar dengan teliti</li>
+        <li><span class="step-num">2</span><b>Drag</b> kartu dari kolam ke zona komponen (Input / Memory / Process / Output) yang tepat</li>
+        <li><span class="step-num">3</span>Klik kartu yang sudah di zona untuk mengembalikannya ke kolam</li>
+        <li><span class="step-num">4</span>Klik <b>"Cek Jawaban"</b> — mendapat 10 poin jika semua kartu benar</li>
+        <li><span class="step-num">5</span>Ada <b>5 level soal</b> dengan timer 60 detik per soal</li>
+        <li><span class="step-num">6</span>Skor maksimal adalah <b>50 poin</b></li>
+      </ul>
+    </div>
+
+    <div class="card-panel" style="margin-bottom:1.25rem">
+      <div class="section-title">Tips & Strategi</div>
+      <div class="tips-grid">
+        <div class="tip-card">
+          <strong>🟡 Zone Input</strong>
+          Data/perintah dari pengguna yang masuk ke sistem. Contoh: mengetik, klik mouse.
+        </div>
+        <div class="tip-card">
+          <strong>🔵 Zone Memory</strong>
+          Data disimpan sementara sebelum diproses. RAM menyimpan instruksi aktif.
+        </div>
+        <div class="tip-card">
+          <strong>🟢 Zone Process</strong>
+          CPU mengolah data: kalkulasi, perbandingan, pengambilan keputusan.
+        </div>
+        <div class="tip-card">
+          <strong>🔴 Zone Output</strong>
+          Hasil pengolahan ditampilkan ke pengguna lewat layar, speaker, printer, dll.
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn btn-primary" onclick="startGame()">🚀 Mulai Simulasi</button>
+      <button class="btn btn-outline" onclick="showScreen('sc-theory')">🧠 Baca Materi Dulu</button>
+    </div>
+  </div>
+</div>
+
+<!-- ====================================================
+     SCREEN: MATERI TEORI
+===================================================== -->
+<div class="screen" id="sc-theory">
+  <header class="header">
+    <div class="header-brand">
+      <div class="header-logo">💻</div>
+      <span class="header-title">IPO <span>Simulator</span></span>
+    </div>
+    <div class="header-right">
+      <button class="btn btn-ghost btn-sm" onclick="showScreen('sc-start')">← Kembali</button>
+    </div>
+  </header>
+
+  <div class="info-wrap" style="max-width:760px">
+    <div class="info-head">
+      <h2 class="info-title">🧠 Materi: Arsitektur Von Neumann</h2>
+    </div>
+
+    <div class="phone-video-wrap">
+      <div class="phone-frame">
+        <video autoplay muted loop controls>
+          <source src="IPO.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+
+    <div class="card-panel" style="margin-bottom:1rem">
+      <div class="section-title">Apa itu Arsitektur Von Neumann?</div>
+      <p style="font-size:13px;color:var(--text-muted);line-height:1.8;margin-bottom:10px">
+        Arsitektur Von Neumann adalah model desain komputer yang diusulkan oleh matematikawan 
+        <strong style="color:var(--purple)">John von Neumann</strong> pada tahun 1945. 
+        Model ini menjadi dasar hampir semua komputer modern yang ada saat ini.
+      </p>
+      <p style="font-size:13px;color:var(--text-muted);line-height:1.8">
+        Ide utamanya: program dan data disimpan di tempat yang sama (memori), 
+        dan CPU memproses instruksi secara <em>sequential</em> (satu per satu).
+      </p>
+    </div>
+
+    <div class="card-panel" style="margin-bottom:1rem">
+      <div class="section-title">Komponen & Fungsi</div>
+      <div class="theory-content open" style="border-radius:var(--radius);border:1px solid rgba(167,139,250,0.2)">
+        <table>
+          <thead>
+            <tr>
+              <th>Komponen</th>
+              <th>Fungsi Utama</th>
+              <th>Contoh Perangkat</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="color:var(--yellow);font-weight:700">⌨️ Input</td>
+              <td style="color:var(--text-muted)">Memasukkan data/perintah ke sistem</td>
+              <td style="color:var(--text-dim)">Keyboard, Mouse, Mikrofon, Scanner, Touchscreen</td>
+            </tr>
+            <tr>
+              <td style="color:var(--blue);font-weight:700">💾 Memory</td>
+              <td style="color:var(--text-muted)">Menyimpan data & instruksi sementara</td>
+              <td style="color:var(--text-dim)">RAM, Cache L1/L2/L3, Buffer, Register</td>
+            </tr>
+            <tr>
+              <td style="color:var(--green);font-weight:700">⚙️ Process</td>
+              <td style="color:var(--text-muted)">Mengolah & memproses data</td>
+              <td style="color:var(--text-dim)">CPU, ALU, Control Unit, GPU (komputasi)</td>
+            </tr>
+            <tr>
+              <td style="color:var(--red);font-weight:700">🖥️ Output</td>
+              <td style="color:var(--text-muted)">Menampilkan hasil pemrosesan</td>
+              <td style="color:var(--text-dim)">Monitor, Printer, Speaker, Proyektor</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card-panel" style="margin-bottom:1rem">
+      <div class="section-title">Contoh Nyata: Mengetik di Kalkulator</div>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px">
+        <div style="display:flex;align-items:center;gap:10px;padding:.65rem 1rem;background:var(--zone-input-bg);border:1px solid rgba(255,209,102,0.25);border-radius:10px">
+          <span style="font-size:20px">⌨️</span>
+          <div>
+            <div style="font-size:12px;font-weight:700;color:var(--yellow)">INPUT</div>
+            <div style="font-size:12px;color:var(--text-muted)">Pengguna mengetik "8 + 4" di keyboard</div>
+          </div>
+        </div>
+        <div style="text-align:center;color:var(--text-dim);font-size:18px">↓</div>
+        <div style="display:flex;align-items:center;gap:10px;padding:.65rem 1rem;background:var(--zone-memory-bg);border:1px solid rgba(6,182,212,0.25);border-radius:10px">
+          <span style="font-size:20px">💾</span>
+          <div>
+            <div style="font-size:12px;font-weight:700;color:var(--blue)">MEMORY</div>
+            <div style="font-size:12px;color:var(--text-muted)">RAM menyimpan nilai 8, operator +, dan nilai 4</div>
+          </div>
+        </div>
+        <div style="text-align:center;color:var(--text-dim);font-size:18px">↓</div>
+        <div style="display:flex;align-items:center;gap:10px;padding:.65rem 1rem;background:var(--zone-process-bg);border:1px solid rgba(74,222,128,0.25);border-radius:10px">
+          <span style="font-size:20px">⚙️</span>
+          <div>
+            <div style="font-size:12px;font-weight:700;color:var(--green)">PROCESS</div>
+            <div style="font-size:12px;color:var(--text-muted)">CPU (ALU) menghitung 8 + 4 = 12</div>
+          </div>
+        </div>
+        <div style="text-align:center;color:var(--text-dim);font-size:18px">↓</div>
+        <div style="display:flex;align-items:center;gap:10px;padding:.65rem 1rem;background:var(--zone-output-bg);border:1px solid rgba(248,113,113,0.25);border-radius:10px">
+          <span style="font-size:20px">🖥️</span>
+          <div>
+            <div style="font-size:12px;font-weight:700;color:var(--red)">OUTPUT</div>
+            <div style="font-size:12px;color:var(--text-muted)">Angka "12" ditampilkan di layar kalkulator</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn btn-primary" onclick="startGame()">🚀 Mulai Simulasi</button>
+      <button class="btn btn-outline" onclick="showScreen('sc-info')">📖 Lihat Petunjuk</button>
+    </div>
+  </div>
+</div>
+
+<!-- ====================================================
+     SCREEN: SIMULATOR
+===================================================== -->
+<div class="screen" id="sc-sim">
+  <header class="header">
+    <div class="header-brand">
+      <div class="header-logo">💻</div>
+      <span class="header-title">IPO <span>Simulator</span></span>
+    </div>
+    <div class="header-right">
+      <!-- 5 dots -->
+      <div class="step-dots" id="step-dots">
+        <div class="step-dot active" id="dot-0"></div>
+        <div class="step-dot" id="dot-1"></div>
+        <div class="step-dot" id="dot-2"></div>
+        <div class="step-dot" id="dot-3"></div>
+        <div class="step-dot" id="dot-4"></div>
+      </div>
+      <button class="btn btn-ghost btn-sm" onclick="confirmQuit()">✕ Keluar</button>
+    </div>
+  </header>
+
+  <div class="sim-wrap">
+    <div class="sim-topbar">
+      <span class="level-badge" id="lv-badge">Level 1</span>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-inner" id="progress-bar" style="width:0%"></div>
+      </div>
+      <div class="score-display">⭐ <strong id="skor-val">0</strong> poin</div>
+      <div class="timer-display normal" id="timer-pill">⏱ 60 detik</div>
+    </div>
+
+    <div class="kasus-box">
+      <div class="kasus-lbl">📋 Kasus — Drag kartu ke zona yang tepat</div>
+      <div class="kasus-txt" id="kasus-txt">Memuat soal…</div>
+    </div>
+
+    <div class="theory-strip" id="theory-strip">
+      <span class="ts-icon">💡</span>
+      <span id="theory-hint">Ingat: Input → Memory → Process → Output</span>
+    </div>
+
+    <div class="zones-label">🎯 Zona Komponen — Letakkan kartu di zona yang sesuai</div>
+    <div class="zones">
+      <!-- Input -->
+      <div class="zone zone-input" id="zone-input"
+           ondragover="event.preventDefault();this.classList.add('drag-over')"
+           ondragleave="this.classList.remove('drag-over')"
+           ondrop="onDrop(event,'input')">
+        <div class="zone-icon-wrap">
+          <svg width="28" height="28" viewBox="0 0 40 40">
+            <rect x="4" y="26" width="32" height="5" rx="2" fill="#ffd166"/>
+            <rect x="6" y="31" width="4" height="7" rx="1" fill="#5a4200"/>
+            <rect x="30" y="31" width="4" height="7" rx="1" fill="#5a4200"/>
+            <rect x="8" y="12" width="6" height="6" rx="1.5" fill="#ffd166"/>
+            <rect x="17" y="12" width="6" height="6" rx="1.5" fill="#ffd166"/>
+            <rect x="26" y="12" width="6" height="6" rx="1.5" fill="#ffd166"/>
+            <rect x="8" y="20" width="6" height="4" rx="1" fill="#ffd166"/>
+            <rect x="17" y="20" width="14" height="4" rx="1" fill="#ffd166"/>
+            <rect x="8" y="4" width="6" height="6" rx="1.5" fill="#ffd166"/>
+            <rect x="17" y="4" width="6" height="6" rx="1.5" fill="#ffd166"/>
+            <rect x="26" y="4" width="6" height="6" rx="1.5" fill="#ffd166"/>
+          </svg>
+        </div>
+        <div class="zlabel">Input</div>
+        <div class="zone-subtitle">Perangkat Masukan</div>
+        <div class="drop-area" id="drop-input"><div class="empty-hint">🎯 taruh di sini</div></div>
+      </div>
+
+      <!-- Memory -->
+      <div class="zone zone-memory" id="zone-memory"
+           ondragover="event.preventDefault();this.classList.add('drag-over')"
+           ondragleave="this.classList.remove('drag-over')"
+           ondrop="onDrop(event,'memory')">
+        <div class="zone-icon-wrap">
+          <svg width="28" height="28" viewBox="0 0 40 40">
+            <rect x="6" y="8" width="28" height="22" rx="2" fill="#06b6d4" stroke="#065470" stroke-width="1"/>
+            <rect x="9" y="11" width="22" height="4" rx="1" fill="#e6f1fb"/>
+            <rect x="9" y="17" width="22" height="4" rx="1" fill="#e6f1fb"/>
+            <rect x="9" y="23" width="14" height="4" rx="1" fill="#e6f1fb"/>
+            <rect x="15" y="32" width="10" height="3" rx="1" fill="#06b6d4"/>
+            <rect x="10" y="35" width="20" height="2" rx="1" fill="#065470"/>
+          </svg>
+        </div>
+        <div class="zlabel">Memory</div>
+        <div class="zone-subtitle">RAM / Storage</div>
+        <div class="drop-area" id="drop-memory"><div class="empty-hint">🎯 taruh di sini</div></div>
+      </div>
+
+      <!-- Process -->
+      <div class="zone zone-process" id="zone-process"
+           ondragover="event.preventDefault();this.classList.add('drag-over')"
+           ondragleave="this.classList.remove('drag-over')"
+           ondrop="onDrop(event,'process')">
+        <div class="zone-icon-wrap">
+          <svg width="28" height="28" viewBox="0 0 40 40">
+            <rect x="5" y="8" width="30" height="26" rx="3" fill="#4ade80" stroke="#0f5220" stroke-width="1"/>
+            <rect x="9" y="12" width="22" height="2" rx="1" fill="#eaf3de"/>
+            <circle cx="14" cy="21" r="5" fill="#eaf3de"/>
+            <circle cx="26" cy="21" r="5" fill="#eaf3de"/>
+            <rect x="9" y="29" width="22" height="2" rx="1" fill="#eaf3de"/>
+            <circle cx="20" cy="21" r="2" fill="#4ade80"/>
+          </svg>
+        </div>
+        <div class="zlabel">Process</div>
+        <div class="zone-subtitle">CPU / ALU</div>
+        <div class="drop-area" id="drop-process"><div class="empty-hint">🎯 taruh di sini</div></div>
+      </div>
+
+      <!-- Output -->
+      <div class="zone zone-output" id="zone-output"
+           ondragover="event.preventDefault();this.classList.add('drag-over')"
+           ondragleave="this.classList.remove('drag-over')"
+           ondrop="onDrop(event,'output')">
+        <div class="zone-icon-wrap">
+          <svg width="28" height="28" viewBox="0 0 40 40">
+            <rect x="5" y="6" width="30" height="22" rx="2" fill="#f87171" stroke="#601010" stroke-width="1"/>
+            <rect x="8" y="9" width="24" height="16" rx="1" fill="#fcebeb"/>
+            <rect x="11" y="12" width="6" height="4" rx="1" fill="#f87171"/>
+            <rect x="20" y="12" width="6" height="4" rx="1" fill="#f87171"/>
+            <rect x="11" y="18" width="15" height="2" rx="1" fill="#f87171"/>
+            <rect x="13" y="30" width="14" height="3" rx="1" fill="#f87171"/>
+            <rect x="10" y="33" width="20" height="2" rx="1" fill="#601010"/>
+          </svg>
+        </div>
+        <div class="zlabel">Output</div>
+        <div class="zone-subtitle">Monitor / Printer</div>
+        <div class="drop-area" id="drop-output"><div class="empty-hint">🎯 taruh di sini</div></div>
+      </div>
+    </div>
+
+    <div class="pool-header">
+      <div class="pool-lbl">🃏 Kolam Kartu — Drag ke zona komponen yang tepat</div>
+      <button class="btn btn-ghost btn-sm" onclick="resetCards()">↺ Reset</button>
+    </div>
+    <div class="pool" id="pool"
+         ondragover="event.preventDefault()"
+         ondrop="returnCard(event)"></div>
+
+    <div class="feedback" id="fb">
+      <span class="feedback-icon" id="fb-icon"></span>
+      <span class="feedback-text" id="fb-text"></span>
+    </div>
+
+    <div class="theory-accordion">
+      <button class="theory-toggle" id="theory-toggle-btn" onclick="toggleTheory()">
+        <span>💡 Butuh petunjuk teori? Klik untuk buka</span>
+        <span id="theory-arrow">▾</span>
+      </button>
+      <div class="theory-content" id="theory-content">
+        <strong style="color:var(--purple);display:block;margin-bottom:8px">Panduan cepat — Arsitektur Von Neumann</strong>
+        <table>
+          <thead>
+            <tr><th>Zona</th><th>Fungsi</th><th>Kata Kunci</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="color:var(--yellow)">⌨️ Input</td>
+              <td style="color:var(--text-muted)">Data/perintah masuk dari pengguna</td>
+              <td style="color:var(--text-dim)">mengetik, memilih, memasukkan</td>
+            </tr>
+            <tr>
+              <td style="color:var(--blue)">💾 Memory</td>
+              <td style="color:var(--text-muted)">Simpan data sementara sebelum diproses</td>
+              <td style="color:var(--text-dim)">simpan, buffer, RAM, sementara</td>
+            </tr>
+            <tr>
+              <td style="color:var(--green)">⚙️ Process</td>
+              <td style="color:var(--text-muted)">CPU mengolah, menghitung, memutuskan</td>
+              <td style="color:var(--text-dim)">hitung, proses, verifikasi, konversi</td>
+            </tr>
+            <tr>
+              <td style="color:var(--red)">🖥️ Output</td>
+              <td style="color:var(--text-muted)">Hasil ditampilkan ke pengguna</td>
+              <td style="color:var(--text-dim)">tampilkan, cetak, putar, munculkan</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="action-row">
+      <button class="btn btn-primary" onclick="cek()">✅ Cek Jawaban</button>
+      <button class="btn btn-outline" onclick="resetCards()">↺ Reset Kartu</button>
+      <button class="btn btn-green" id="btn-next" style="display:none" onclick="nextLevel()">Soal Berikutnya →</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ====================================================
+     SCREEN: FINISH
+===================================================== -->
+<div class="screen" id="sc-finish">
+  <header class="header">
+    <div class="header-brand">
+      <div class="header-logo">💻</div>
+      <span class="header-title">IPO <span>Simulator</span></span>
+    </div>
+  </header>
+
+  <div class="finish-wrap">
+    <span class="finish-trophy" id="finish-trophy">🏆</span>
+    <div class="finish-score-big" id="fin-score">50</div>
+    <div class="finish-max">dari 50 poin maksimum</div>
+    <div class="finish-msg" id="fin-msg">Selamat!</div>
+
+    <div class="finish-breakdown" id="finish-breakdown"></div>
+
+    <div class="card-panel" style="text-align:left;margin-bottom:1.5rem">
+      <div class="section-title">📝 Refleksi Pembelajaran</div>
+      <p style="font-size:13px;color:var(--text-muted);line-height:1.7" id="refleksi-text">
+        Kamu telah berhasil memahami alur kerja komputer berdasarkan model Von Neumann.
+        Ingat bahwa setiap operasi komputer selalu mengikuti siklus Input → Memory → Process → Output.
+      </p>
+    </div>
+
+    <div class="finish-btns">
+      <button class="btn btn-primary" onclick="restartGame()">🔄 Ulangi dari Awal</button>
+      <button class="btn btn-outline" onclick="showScreen('sc-theory')">🧠 Review Materi</button>
+      <button class="btn btn-outline" onclick="showScreen('sc-start')">🏠 Beranda</button>
+    </div>
+  </div>
+</div>
+
+<!-- ====================================================
+     SCREEN: PENGEMBANG
+===================================================== -->
+<div class="screen" id="sc-developer">
+  <header class="header">
+    <div class="header-brand">
+      <div class="header-logo">💻</div>
+      <span class="header-title">IPO <span>Simulator</span></span>
+    </div>
+    <div class="header-right">
+      <button class="btn btn-ghost btn-sm" onclick="showScreen('sc-start')">← Kembali</button>
+    </div>
+  </header>
+
+  <div class="dev-wrap">
+    <div class="dev-head">
+      <div class="dev-eyebrow">👩‍💻 TENTANG PENGEMBANG</div>
+      <h2 class="dev-title">Kenalan yuk sama yang bikin! 👋</h2>
+      <p class="dev-sub">Di balik simulasi ini ada seorang calon pendidik yang bersemangat membuat belajar jadi lebih seru.</p>
+    </div>
+
+    <div class="profile-card">
+      <div class="profile-top">
+        <div class="avatar-ring">
+          <div class="avatar-inner">
+            <img src="Riana Wahyu_2101251.JPG" alt="Riana Wahyu Puspitasari" 
+                style="width:100%; height:100%; object-fit:cover; border-radius:50%;">
+          </div>
+        </div>
+        <div class="profile-info">
+          <div class="profile-name">Riana Wahyu Puspitasari</div>
+          <div class="profile-role">✨ Calon Guru Informatika</div>
+          <div class="profile-org">
+            <span>PPG Prajabatan</span> — Pendidikan Profesi Guru<br>
+            Bidang Studi Informatika · 2026
+          </div>
+        </div>
+      </div>
+
+      <div class="badge-row">
+        <span class="badge badge-y">🎓 PPG Prajabatan</span>
+        <span class="badge badge-b">💻 Informatika SMA</span>
+        <span class="badge badge-g">🎮 Media Interaktif</span>
+        <span class="badge badge-p">📐 Desain Pembelajaran</span>
+      </div>
+
+      <div class="profile-bio">
+        Seorang pendidik muda yang percaya bahwa teknologi dan kreativitas bisa membuat setiap siswa jatuh cinta pada Informatika. IPO Simulator ini adalah wujud nyata dari semangat itu — belajar tidak harus membosankan!
+      </div>
+
+      <div class="divider-label">📋 Informasi Detail</div>
+      <table class="info-table">
+        <tr>
+          <td class="it-lbl">📚 Program</td>
+          <td class="it-val">PPG Prajabatan Gelombang 2026</td>
+        </tr>
+        <tr>
+          <td class="it-lbl">🎯 Mata Pelajaran</td>
+          <td class="it-val">Informatika — SMA Kelas X</td>
+        </tr>
+        <tr>
+          <td class="it-lbl">🏫 Institusi</td>
+          <td class="it-val">Universitas Pendidikan Indonesia</td>
+        </tr>
+        <tr>
+          <td class="it-lbl">📍 Lokasi</td>
+          <td class="it-val">Bandung, Jawa Barat, Indonesia</td>
+        </tr>
+        <tr>
+          <td class="it-lbl">📅 Tahun Pembuatan</td>
+          <td class="it-val">2026</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="mission-card">
+      <div class="section-title">🚀 Tujuan Pembuatan Media</div>
+      <div class="mission-grid">
+        <div class="mission-item">
+          <span class="mission-icon">🧠</span>
+          <div class="mission-title">Konsep Lebih Nyata</div>
+          <div class="mission-desc">Von Neumann terasa abstrak? Simulasi drag & drop ini bikin langsung kelihatan.</div>
+        </div>
+        <div class="mission-item">
+          <span class="mission-icon">🎮</span>
+          <div class="mission-title">Belajar Sambil Main</div>
+          <div class="mission-desc">Game-based learning terbukti meningkatkan motivasi dan retensi siswa.</div>
+        </div>
+        <div class="mission-item">
+          <span class="mission-icon">📱</span>
+          <div class="mission-title">Bisa di HP & Laptop</div>
+          <div class="mission-desc">Responsif untuk semua layar — cocok dipakai di kelas maupun rumah.</div>
+        </div>
+        <div class="mission-item">
+          <span class="mission-icon">✅</span>
+          <div class="mission-title">Feedback Langsung</div>
+          <div class="mission-desc">Siswa tahu jawaban benar/salah saat itu juga tanpa harus nunggu guru.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tech-card">
+      <div class="section-title">🛠️ Dibuat Menggunakan</div>
+      <div class="tech-list">
+        <div class="tech-pill">🌐 HTML5</div>
+        <div class="tech-pill">🎨 CSS3</div>
+        <div class="tech-pill">⚙️ Vanilla JS</div>
+        <div class="tech-pill">👆 Touch Events</div>
+        <div class="tech-pill">📐 CSS Grid</div>
+        <div class="tech-pill">❤️ Cinta</div>
+      </div>
+    </div>
+
+    <div class="quote-block">
+      <span class="quote-mark">"</span>
+      <p class="quote-text">
+        Teknologi terbaik adalah yang tidak terasa seperti teknologi — ia terasa seperti bermain, seperti bertanya, seperti menemukan jawaban sendiri.
+      </p>
+      <div class="quote-author">— Riana Wahyu Puspitasari</div>
+    </div>
+
+    <div class="hero-btns">
+      <button class="btn btn-primary" onclick="startGame()">🚀 Mulai Simulasi</button>
+      <button class="btn btn-outline" onclick="showScreen('sc-start')">🏠 Beranda</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p class="footer-name">
+    &copy; 2026 IPO Simulator | PPL PPG Prajabatan | Riana Wahyu Puspitasari | semua hak cipta dilindungi.
+  </p>
+</footer>
+
+<!-- ====================================================
+     SCRIPT
+===================================================== -->
+<script>
+
+const LEVELS = [
+  {
+    label: 'Level 1 — Mudah',
+    difficulty: '⭐',
+    kasus: 'Pengguna mengetik "8 + 4" di kalkulator. Komputer memproses dan menampilkan hasilnya di layar.',
+    hint: 'Perhatikan: siapa yang memberi data, di mana data disimpan, siapa yang menghitung, dan di mana hasilnya muncul.',
+    cards: [
+      { id:'a1', icon:'⌨️', label:'Pengguna ketik "8 + 4"', zone:'input' },
+      { id:'a2', icon:'💾', label:'Angka 8 & 4 disimpan RAM', zone:'memory' },
+      { id:'a3', icon:'⚙️', label:'CPU hitung 8+4=12', zone:'process' },
+      { id:'a4', icon:'🖥️', label:'Tampilkan "12" di layar', zone:'output' },
+    ]
+  },
+  {
+    label: 'Level 2 — Sedang',
+    difficulty: '⭐⭐',
+    kasus: 'Pengguna memasukkan suhu 100°F lewat keyboard. Aplikasi mengonversinya ke °C dan menampilkan hasilnya.',
+    hint: 'Konversi suhu adalah operasi aritmatika — siapa yang melakukannya? Di mana nilai 100 disimpan sebelum dikonversi?',
+    cards: [
+      { id:'b1', icon:'⌨️', label:'Suhu 100°F', zone:'input' },
+      { id:'b2', icon:'💾', label:'Simpan nilai 100 di memori', zone:'memory' },
+      { id:'b3', icon:'⚙️', label:'Hitung (100−32)×5/9', zone:'process' },
+      { id:'b4', icon:'🖥️', label:'Tampilkan "37.8°C"', zone:'output' },
+    ]
+  },
+  {
+    label: 'Level 3 — HOTS',
+    difficulty: '⭐⭐⭐',
+    kasus: 'Pengguna memasukkan username & password. Sistem memeriksa database lalu memutuskan akses diterima atau ditolak.',
+    hint: 'Verifikasi login melibatkan perbandingan data — CPU harus membandingkan input dengan data yang tersimpan. Dimana data sementara ditaruh?',
+    cards: [
+      { id:'c1', icon:'⌨️', label:'Masukkan username & password', zone:'input' },
+      { id:'c2', icon:'💾', label:'Data disimpan buffer sementara', zone:'memory' },
+      { id:'c3', icon:'⚙️', label:'CPU verifikasi ke database', zone:'process' },
+      { id:'c4', icon:'🖥️', label:'Tampilkan "Akses Diterima"', zone:'output' },
+    ]
+  },
+  {
+    label: 'Level 4 — HOTS Lanjut',
+    difficulty: '⭐⭐⭐⭐',
+    kasus: 'Seorang siswa merekam suara lewat mikrofon untuk aplikasi pengenal suara. Sistem menganalisis gelombang suara, mencocokkan pola dengan database kata, lalu menampilkan teks hasil transkripsi di layar.',
+    hint: 'Pikirkanlah: perangkat apa yang menangkap suara? Di mana data suara mentah disimpan sementara? Proses apa yang mengubah suara jadi teks? Dan di mana teks itu muncul?',
+    cards: [
+      { id:'d1', icon:'🎙️', label:'Rekam suara lewat mikrofon', zone:'input' },
+      { id:'d2', icon:'💾', label:'Simpan gelombang suara di RAM', zone:'memory' },
+      { id:'d3', icon:'⚙️', label:'CPU cocokkan pola suara ke database', zone:'process' },
+      { id:'d4', icon:'🖥️', label:'Tampilkan teks transkripsi di layar', zone:'output' },
+    ]
+  },
+  {
+    label: 'Level 5 — Ahli',
+    difficulty: '⭐⭐⭐⭐⭐',
+    kasus: 'Seorang pengguna memfoto struk belanja menggunakan kamera smartphone. Aplikasi membaca angka-angka di struk menggunakan OCR (Optical Character Recognition), menjumlahkan total pengeluaran, lalu menyimpan laporan ke file dan menampilkan grafik pengeluaran mingguan.',
+    hint: 'Kasus ini panjang — urut dari awal: apa yang masuk pertama? Di mana gambar struk disimpan sementara? Apa yang dilakukan CPU? Apa yang muncul di akhir untuk pengguna?',
+    cards: [
+      { id:'e1', icon:'📷', label:'Foto struk lewat kamera smartphone', zone:'input' },
+      { id:'e2', icon:'💾', label:'Simpan gambar struk di RAM sementara', zone:'memory' },
+      { id:'e3', icon:'⚙️', label:'CPU jalankan OCR & hitung total', zone:'process' },
+      { id:'e4', icon:'📊', label:'Tampilkan grafik pengeluaran mingguan', zone:'output' },
+    ]
+  }
+];
+
+// ===== STATE =====
+let cur = 0, skor = 0, placed = {}, timer = null, detik = 60, answered = false;
+let levelScores = [];
+
+// ===== SCREEN =====
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// ===== THEORY TOGGLE =====
+function toggleTheory() {
+  const btn = document.getElementById('theory-toggle-btn');
+  const content = document.getElementById('theory-content');
+  const arrow = document.getElementById('theory-arrow');
+  btn.classList.toggle('open');
+  content.classList.toggle('open');
+  arrow.textContent = content.classList.contains('open') ? '▴' : '▾';
+}
+
+// ===== CARD FACTORY =====
+function makeKartu(c) {
+  const el = document.createElement('div');
+  el.className = 'kartu';
+  el.id = c.id;
+  el.setAttribute('draggable','true');
+  el.innerHTML = `<span class="kartu-icon">${c.icon}</span><span class="kartu-label">${c.label}</span>`;
+  el.addEventListener('dragstart', ev => ev.dataTransfer.setData('text', c.id));
+  el.addEventListener('touchstart', handleTouchStart, {passive:true});
+  el.addEventListener('touchmove',  handleTouchMove,  {passive:false});
+  el.addEventListener('touchend',   handleTouchEnd,   {passive:true});
+  return el;
+}
+
+// ===== LOAD LEVEL =====
+function loadLevel() {
+  answered = false;
+  placed = { input:null, memory:null, process:null, output:null };
+  clearInterval(timer);
+  detik = 60;
+
+  const lv = LEVELS[cur];
+  document.getElementById('lv-badge').textContent = lv.difficulty + ' ' + lv.label;
+  document.getElementById('kasus-txt').textContent = lv.kasus;
+  document.getElementById('skor-val').textContent = skor;
+  document.getElementById('theory-hint').textContent = lv.hint;
+
+  const pct = (cur / LEVELS.length) * 100;
+  document.getElementById('progress-bar').style.width = pct + '%';
+
+  document.querySelectorAll('.step-dot').forEach((d,i) => {
+    d.classList.remove('active','done');
+    if(i < cur) d.classList.add('done');
+    if(i === cur) d.classList.add('active');
+  });
+
+  document.getElementById('fb').className = 'feedback';
+  document.getElementById('btn-next').style.display = 'none';
+  document.getElementById('theory-toggle-btn').classList.remove('open');
+  document.getElementById('theory-content').classList.remove('open');
+  document.getElementById('theory-arrow').textContent = '▾';
+  document.getElementById('timer-pill').className = 'timer-display normal';
+
+  ['input','memory','process','output'].forEach(z => {
+    document.getElementById('drop-'+z).innerHTML = '<div class="empty-hint">🎯 taruh di sini</div>';
+  });
+
+  const pool = document.getElementById('pool');
+  pool.innerHTML = '';
+  [...lv.cards].sort(() => Math.random() - 0.5).forEach(c => pool.appendChild(makeKartu(c)));
+
+  startTimer();
+}
+
+// ===== DROP =====
+function onDrop(ev, zone) {
+  ev.preventDefault();
+  document.getElementById('zone-'+zone).classList.remove('drag-over');
+  const id = ev.dataTransfer.getData('text');
+  const src = LEVELS[cur].cards.find(c => c.id === id);
+  if(!src || answered) return;
+
+  if(placed[zone]) returnToPool(placed[zone]);
+
+  placed[zone] = id;
+  const drop = document.getElementById('drop-'+zone);
+  drop.innerHTML = '';
+  soundDrop(); // 🔊 NEW: suara klik saat kartu diletakkan
+
+  const pill = document.createElement('div');
+  pill.className = 'placed-pill';
+  pill.innerHTML = `<span class="pill-icon">${src.icon}</span>${src.label}`;
+  pill.title = 'Klik untuk kembalikan ke kolam';
+  pill.onclick = () => {
+    if(!answered) {
+      placed[zone] = null;
+      drop.innerHTML = '<div class="empty-hint">🎯 taruh di sini</div>';
+      returnToPool(id);
+    }
+  };
+  drop.appendChild(pill);
+
+  const el = document.getElementById(id);
+  if(el) el.style.display = 'none';
+}
+
+function returnCard(ev) {
+  ev.preventDefault();
+  const id = ev.dataTransfer.getData('text');
+  if(!id) return;
+  Object.keys(placed).forEach(z => {
+    if(placed[z] === id) {
+      placed[z] = null;
+      document.getElementById('drop-'+z).innerHTML = '<div class="empty-hint">🎯 taruh di sini</div>';
+    }
+  });
+  returnToPool(id);
+}
+
+function returnToPool(id) {
+  const el = document.getElementById(id);
+  if(el) {
+    el.style.display = '';
+    document.getElementById('pool').appendChild(el);
+  }
+}
+
+// ===== CEK JAWABAN =====
+function cek() {
+  if(answered) return;
+  const lv = LEVELS[cur];
+  const ok = lv.cards.every(c => placed[c.zone] === c.id);
+
+  if(ok) {
+    skor += 10;
+    levelScores[cur] = 10;
+    answered = true;
+    clearInterval(timer);
+    document.getElementById('skor-val').textContent = skor;
+
+    showFeedback('ok', '✅', 'Benar! +10 poin — alur Von Neumann sudah tepat. Kamu memahami siklus kerja komputer!');
+    soundCorrect();           // 🔊 NEW: suara arpeggio ceria
+    launchConfetti(130, false); // 🎊 NEW: confetti canvas
+
+    document.getElementById('dot-'+cur)?.classList.add('done');
+    document.getElementById('dot-'+cur)?.classList.remove('active');
+
+    if(cur < LEVELS.length - 1) {
+      document.getElementById('btn-next').style.display = 'inline-flex';
+    } else {
+      setTimeout(() => showFinish(), 1400);
+    }
+  } else {
+    soundWrong(); // 🔊 NEW: suara buzzer salah
+    showFeedback('err', '❌', 'Belum tepat! Periksa lagi — pastikan setiap kartu di zona yang sesuai fungsinya.');
+  }
+}
+
+function showFeedback(type, icon, text) {
+  document.getElementById('fb-icon').textContent = icon;
+  document.getElementById('fb-text').textContent = text;
+  document.getElementById('fb').className = 'feedback show ' + type;
+}
+
+function resetCards() {
+  if(answered) return;
+  Object.keys(placed).forEach(z => {
+    if(placed[z]) {
+      returnToPool(placed[z]);
+      placed[z] = null;
+      document.getElementById('drop-'+z).innerHTML = '<div class="empty-hint">🎯 taruh di sini</div>';
+    }
+  });
+  document.getElementById('fb').className = 'feedback';
+}
+
+// ===== TIMER =====
+function startTimer() {
+  document.getElementById('timer-pill').textContent = '⏱ ' + detik + ' detik';
+  timer = setInterval(() => {
+    if(answered) { clearInterval(timer); return; }
+    detik--;
+    const tp = document.getElementById('timer-pill');
+    tp.textContent = '⏱ ' + detik + ' detik';
+    tp.className = detik <= 15 ? 'timer-display warning' : 'timer-display normal';
+    if(detik <= 0) {
+      clearInterval(timer);
+      if(!answered) {
+        levelScores[cur] = 0;
+        answered = true;
+        soundTimeout(); // 🔊 NEW: suara nada turun saat waktu habis
+        showFeedback('err', '⏰', 'Waktu habis! Jangan panik, lanjut ke soal berikutnya ya.');
+        setTimeout(() => {
+          if(cur < LEVELS.length - 1) { cur++; loadLevel(); }
+          else { showFinish(); }
+        }, 2000);
+      }
+    }
+  }, 1000);
+}
+
+// ===== NEXT LEVEL =====
+function nextLevel() {
+  soundNextLevel(); // 🔊 NEW: chime singkat saat lanjut level
+  cur++;
+  loadLevel();
+}
+
+// ===== FINISH =====
+function showFinish() {
+  clearInterval(timer);
+  document.getElementById('progress-bar').style.width = '100%';
+  document.querySelectorAll('.step-dot').forEach(d => d.classList.add('done'));
+
+  document.getElementById('fin-score').textContent = skor;
+  const scoreEl = document.getElementById('fin-score');
+  const maxScore = LEVELS.length * 10; // 50
+
+  if(skor >= maxScore) {
+    scoreEl.className = 'finish-score-big perfect';
+    document.getElementById('finish-trophy').textContent = '🏆';
+    document.getElementById('fin-msg').textContent = 'Sempurna! Kamu benar-benar menguasai arsitektur Von Neumann di semua level!';
+    document.getElementById('refleksi-text').textContent = 'Luar biasa! Kamu berhasil menjawab semua 5 level dengan benar — dari kasus sederhana hingga OCR tingkat lanjut. Pemahaman ini adalah fondasi penting dalam ilmu komputer dan informatika.';
+    soundPerfect();            // 🔊 NEW: fanfare megah
+    launchConfetti(300, true); // 🎊 NEW: grand confetti 300 partikel + 2 gelombang
+  } else if(skor >= 30) {
+    scoreEl.className = 'finish-score-big great';
+    document.getElementById('finish-trophy').textContent = '🥈';
+    document.getElementById('fin-msg').textContent = 'Bagus sekali! Kamu sudah memahami sebagian besar alur Von Neumann.';
+    document.getElementById('refleksi-text').textContent = 'Cukup baik! Kamu sudah menguasai konsep dasar dan menengah IPO. Coba ulangi untuk menaklukkan level HOTS yang lebih kompleks.';
+    soundCorrect();            // 🔊 NEW
+    launchConfetti(180, false); // 🎊 NEW
+  } else {
+    scoreEl.className = 'finish-score-big ok-score';
+    document.getElementById('finish-trophy').textContent = '📚';
+    document.getElementById('fin-msg').textContent = 'Terus semangat! Baca ulang materi dan coba lagi.';
+    document.getElementById('refleksi-text').textContent = 'Jangan menyerah! Baca kembali materi Arsitektur Von Neumann dan pahami fungsi masing-masing komponen. Klik "Review Materi" untuk membaca penjelasannya.';
+  }
+
+  const bd = document.getElementById('finish-breakdown');
+  bd.innerHTML = LEVELS.map((lv, i) => `
+    <div class="bd-item">
+      <div class="bd-score">${levelScores[i] !== undefined ? levelScores[i] : 0}</div>
+      <div class="bd-lbl">${lv.difficulty} ${lv.label.split('—')[0].trim()}</div>
+    </div>
+  `).join('');
+
+  showScreen('sc-finish');
+}
+
+// ================================================================
+// 🔊 AUDIO ENGINE — Web Audio API (tidak butuh file audio eksternal)
+// ================================================================
+let audioCtx = null;
+function getAudioCtx() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  return audioCtx;
+}
+
+function playTone(freq, type, duration, gainVal, startDelay = 0) {
+  try {
+    const ctx = getAudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, ctx.currentTime + startDelay);
+    gain.gain.setValueAtTime(gainVal, ctx.currentTime + startDelay);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + startDelay + duration);
+    osc.start(ctx.currentTime + startDelay);
+    osc.stop(ctx.currentTime + startDelay + duration);
+  } catch(e) {}
+}
+
+function soundCorrect() {
+  // Arpeggio naik yang ceria: do-mi-sol-do tinggi
+  [[523,0],[659,0.12],[784,0.24],[1047,0.36]].forEach(([f,d]) => playTone(f,'sine',0.4,0.25,d));
+}
+
+function soundWrong() {
+  // Buzzer dua nada rendah
+  playTone(180, 'sawtooth', 0.35, 0.18);
+  playTone(140, 'sawtooth', 0.35, 0.14, 0.15);
+}
+
+function soundTimeout() {
+  // Nada turun dramatis
+  const ctx = getAudioCtx();
+  try {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(440, ctx.currentTime);
+    osc.frequency.linearRampToValueAtTime(220, ctx.currentTime + 0.6);
+    gain.gain.setValueAtTime(0.22, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.65);
+    osc.start(); osc.stop(ctx.currentTime + 0.7);
+  } catch(e) {}
+}
+
+function soundPerfect() {
+  // Fanfare megah: melodi naik + harmoni bawah
+  [[523,0],[659,0.1],[784,0.2],[1047,0.32],[1319,0.46],[1568,0.62]]
+    .forEach(([f,d]) => playTone(f,'sine',0.55,0.28,d));
+  [[330,0],[415,0.1],[523,0.2],[659,0.32]]
+    .forEach(([f,d]) => playTone(f,'triangle',0.4,0.12,d));
+}
+
+function soundNextLevel() {
+  // Chime singkat 3 nada naik
+  [[660,0],[880,0.1],[1100,0.2]].forEach(([f,d]) => playTone(f,'sine',0.25,0.18,d));
+}
+
+function soundDrop() {
+  // Klik lembut saat kartu diletakkan
+  playTone(600, 'sine', 0.08, 0.12);
+}
+
+// ================================================================
+// 🎊 CANVAS CONFETTI ENGINE
+// ================================================================
+let confettiAnim = null;
+const COLORS = ['#ffd166','#06b6d4','#4ade80','#f87171','#a78bfa','#fb923c','#e94560','#facc15','#34d399'];
+
+function launchConfetti(particleCount = 150, grand = false) {
+  const canvas = document.getElementById('confetti-canvas');
+  canvas.width  = window.innerWidth;
+  canvas.height = window.innerHeight;
+  canvas.classList.add('show');
+  const ctx = canvas.getContext('2d');
+
+  const particles = [];
+
+  // grand mode: 5 titik ledakan, normal: 2 titik
+  const origins = grand
+    ? [{x:0.2,y:0.5},{x:0.5,y:0.3},{x:0.8,y:0.5},{x:0.35,y:0.7},{x:0.65,y:0.7}]
+    : [{x:0.3,y:0.4},{x:0.7,y:0.4}];
+
+  for (let i = 0; i < particleCount; i++) {
+    const origin = origins[i % origins.length];
+    const angle  = Math.random() * Math.PI * 2;
+    const speed  = grand ? (4 + Math.random() * 12) : (3 + Math.random() * 8);
+    const size   = grand ? (6 + Math.random() * 10) : (5 + Math.random() * 8);
+    const shape  = Math.random() < 0.5 ? 'rect' : (Math.random() < 0.5 ? 'circle' : 'ribbon');
+    particles.push({
+      x: origin.x * canvas.width, y: origin.y * canvas.height,
+      vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - (grand ? 6 : 4),
+      color: COLORS[Math.floor(Math.random() * COLORS.length)],
+      alpha: 1, rot: Math.random() * Math.PI * 2,
+      rotV: (Math.random() - 0.5) * 0.25,
+      w: size, h: size * (0.4 + Math.random() * 0.8),
+      shape, gravity: 0.18 + Math.random() * 0.12,
+    });
+  }
+
+  // Grand: gelombang kedua setelah 400ms
+  if (grand) {
+    setTimeout(() => {
+      const wave2 = [{x:0.1,y:0.6},{x:0.9,y:0.6},{x:0.5,y:0.15}];
+      for (let i = 0; i < 120; i++) {
+        const o = wave2[i % wave2.length];
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 5 + Math.random() * 11;
+        const size  = 5 + Math.random() * 9;
+        const shape = Math.random() < 0.5 ? 'rect' : (Math.random() < 0.5 ? 'circle' : 'ribbon');
+        particles.push({
+          x: o.x * canvas.width, y: o.y * canvas.height,
+          vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - 5,
+          color: COLORS[Math.floor(Math.random() * COLORS.length)],
+          alpha: 1, rot: Math.random() * Math.PI * 2,
+          rotV: (Math.random() - 0.5) * 0.25,
+          w: size, h: size * (0.4 + Math.random() * 0.8),
+          shape, gravity: 0.18 + Math.random() * 0.12,
+        });
+      }
+    }, 400);
+  }
+
+  if (confettiAnim) cancelAnimationFrame(confettiAnim);
+  const duration = grand ? 4500 : 2800;
+  const startTime = performance.now();
+
+  function draw(now) {
+    const elapsed = now - startTime;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    let alive = false;
+
+    for (const p of particles) {
+      if (p.alpha <= 0) continue;
+      alive = true;
+      p.x += p.vx; p.y += p.vy;
+      p.vy += p.gravity; p.vx *= 0.99;
+      p.rot += p.rotV;
+      if (elapsed > duration * 0.55) p.alpha -= 0.018;
+
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, p.alpha);
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.color;
+
+      if (p.shape === 'circle') {
+        ctx.beginPath();
+        ctx.arc(0, 0, p.w / 2, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (p.shape === 'ribbon') {
+        ctx.fillRect(-p.w / 6, -p.h / 2, p.w / 3, p.h);
+      } else {
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      }
+      ctx.restore();
+    }
+
+    if (alive && elapsed < duration + 1000) {
+      confettiAnim = requestAnimationFrame(draw);
+    } else {
+      canvas.classList.remove('show');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+  }
+  confettiAnim = requestAnimationFrame(draw);
+}
+
+// ===== CONFIRM QUIT =====
+function confirmQuit() {
+  if(confirm('Keluar dari simulasi? Progres tidak tersimpan.')) {
+    clearInterval(timer);
+    showScreen('sc-start');
+  }
+}
+
+// ===== START / RESTART =====
+function startGame() {
+  cur = 0; skor = 0; levelScores = [];
+  loadLevel();
+  showScreen('sc-sim');
+}
+function restartGame() {
+  clearInterval(timer);
+  cur = 0; skor = 0; levelScores = [];
+  loadLevel();
+  showScreen('sc-sim');
+}
+
+// ===== TOUCH DRAG (mobile) =====
+let touchCard = null, touchClone = null, touchOriginZone = null;
+
+function handleTouchStart(e) {
+  touchCard = e.currentTarget;
+  touchCard.style.opacity = '0.5';
+  touchClone = touchCard.cloneNode(true);
+  touchClone.style.cssText = `position:fixed;pointer-events:none;z-index:9999;opacity:0.9;transform:scale(1.05);`;
+  document.body.appendChild(touchClone);
+  positionClone(e.touches[0]);
+  touchOriginZone = null;
+  Object.keys(placed).forEach(z => { if(placed[z] === touchCard.id) touchOriginZone = z; });
+}
+function handleTouchMove(e) {
+  e.preventDefault();
+  positionClone(e.touches[0]);
+  const t = e.touches[0];
+  document.querySelectorAll('.zone').forEach(z => {
+    const r = z.getBoundingClientRect();
+    z.classList.toggle('drag-over',
+      t.clientX >= r.left && t.clientX <= r.right && t.clientY >= r.top && t.clientY <= r.bottom);
+  });
+}
+function handleTouchEnd(e) {
+  if(!touchCard) return;
+  touchCard.style.opacity = '';
+  if(touchClone) { touchClone.remove(); touchClone = null; }
+  document.querySelectorAll('.zone').forEach(z => z.classList.remove('drag-over'));
+
+  const t = e.changedTouches[0];
+  let dropped = false;
+  ['input','memory','process','output'].forEach(zone => {
+    const r = document.getElementById('zone-'+zone).getBoundingClientRect();
+    if(t.clientX >= r.left && t.clientX <= r.right && t.clientY >= r.top && t.clientY <= r.bottom) {
+      onDrop({ preventDefault:()=>{}, dataTransfer:{ getData:()=>touchCard.id } }, zone);
+      dropped = true;
+    }
+  });
+
+  if(!dropped) {
+    const r = document.getElementById('pool').getBoundingClientRect();
+    if(t.clientX >= r.left && t.clientX <= r.right && t.clientY >= r.top && t.clientY <= r.bottom) {
+      Object.keys(placed).forEach(z => {
+        if(placed[z] === touchCard.id) {
+          placed[z] = null;
+          document.getElementById('drop-'+z).innerHTML = '<div class="empty-hint">🎯 taruh di sini</div>';
+        }
+      });
+      returnToPool(touchCard.id);
+    }
+  }
+  touchCard = null;
+}
+function positionClone(touch) {
+  if(!touchClone) return;
+  touchClone.style.left = (touch.clientX - 50) + 'px';
+  touchClone.style.top  = (touch.clientY - 40) + 'px';
+}
+
+
+</script>
+</body>
+</html>
